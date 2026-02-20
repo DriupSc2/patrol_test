@@ -1,15 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:prototipo_app_integracion_core/CuentasCheveresScreen.dart';
 import 'package:prototipo_app_integracion_core/FotosRecibidasScreen.dart';
-
 
 const Color greenPrimary = Color(0xFF57B22E);
 const Color greenDark = Color(0xFF3E8E1E);
 const Color orangeAccent = Color(0xFFF7931E);
 const Color textDark = Color(0xFF1E2A32);
-
-
 
 class BiometricScreen extends StatelessWidget {
   const BiometricScreen({super.key});
@@ -24,11 +20,7 @@ class BiometricScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.fingerprint,
-                size: 96,
-                color: greenPrimary,
-              ),
+              Icon(Icons.fingerprint, size: 96, color: greenPrimary),
 
               const SizedBox(height: 24),
 
