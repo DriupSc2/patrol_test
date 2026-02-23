@@ -1,6 +1,5 @@
-
 import 'package:flutter/material.dart';
-
+import 'package:prototipo_app_integracion_core/integration_test_keys.dart';
 
 const Color greenPrimary = Color(0xFF57B22E);
 const Color greenDark = Color(0xFF3E8E1E);
@@ -8,11 +7,8 @@ const Color orangeAccent = Color(0xFFF7931E);
 const Color textDark = Color(0xFF1E2A32);
 double montoAprobadoPreview = 8000;
 
-enum CalificaState {
-  formulario,
-  loading,
-  resultado,
-}
+enum CalificaState { formulario, loading, resultado }
+
 class SimulacionCreditoResponse {
   final double montoAprobado;
   final double tasaInteresAnual;
@@ -79,10 +75,11 @@ class _CalificaScreenState extends State<CalificaScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: const BackButton(color: Colors.black),
-        actions: [
-          TextButton(onPressed: () {}, child: const Text('Ayuda')),
-        ],
+        leading: BackButton(
+          key: keys.simulaCreditoPage.atrasButton,
+          color: Colors.black,
+        ),
+        actions: [TextButton(onPressed: () {}, child: const Text('Ayuda'))],
       ),
       body: _buildBody(),
     );
@@ -99,14 +96,12 @@ class _CalificaScreenState extends State<CalificaScreen> {
     }
   }
 
-
   Widget _formulario() {
     return Padding(
       padding: const EdgeInsets.all(20),
       child: Column(
         children: [
-          const Icon(Icons.check_circle,
-              size: 72, color: greenPrimary),
+          const Icon(Icons.check_circle, size: 72, color: greenPrimary),
           const SizedBox(height: 8),
 
           const Text(
@@ -131,6 +126,7 @@ class _CalificaScreenState extends State<CalificaScreen> {
 
           // Monto deseado
           TextField(
+            key: keys.simulaCreditoPage.montoDeseadoButton,
             controller: montoController,
             keyboardType: TextInputType.number,
             decoration: const InputDecoration(
@@ -143,6 +139,7 @@ class _CalificaScreenState extends State<CalificaScreen> {
 
           // Número de plazos
           DropdownButtonFormField<String>(
+            key: keys.simulaCreditoPage.numeroPlazosButton,
             value: plazoSeleccionado,
             items: const [
               DropdownMenuItem(value: '1 año', child: Text('1 año')),
@@ -162,6 +159,7 @@ class _CalificaScreenState extends State<CalificaScreen> {
             width: double.infinity,
             height: 52,
             child: ElevatedButton(
+              key: keys.simulaCreditoPage.simularButton,
               style: ElevatedButton.styleFrom(
                 backgroundColor: greenPrimary,
                 shape: RoundedRectangleBorder(
@@ -197,8 +195,7 @@ class _CalificaScreenState extends State<CalificaScreen> {
       padding: const EdgeInsets.all(20),
       child: Column(
         children: [
-          const Icon(Icons.check_circle,
-              size: 72, color: greenPrimary),
+          const Icon(Icons.check_circle, size: 72, color: greenPrimary),
           const SizedBox(height: 8),
           const Text(
             '¡CALIFICAS!',
@@ -218,14 +215,14 @@ class _CalificaScreenState extends State<CalificaScreen> {
 
           const SizedBox(height: 16),
 
-          _info('Tasa de interés',
-              '${data.tasaInteresAnual}% anual'),
+          _info('Tasa de interés', '${data.tasaInteresAnual}% anual'),
           _info('Plazo', '${data.plazoMeses} meses'),
-          _info('Cuota mensual est.',
-              'S/ ${data.cuotaMensual}',
-              valueColor: Colors.red),
-          _info('Número de cuotas',
-              '${data.numeroCuotas}'),
+          _info(
+            'Cuota mensual est.',
+            'S/ ${data.cuotaMensual}',
+            valueColor: Colors.red,
+          ),
+          _info('Número de cuotas', '${data.numeroCuotas}'),
 
           const SizedBox(height: 24),
 
@@ -247,7 +244,6 @@ class _CalificaScreenState extends State<CalificaScreen> {
       ),
     );
   }
-
 
   Widget _greenCard(String title, String value) {
     return Container(
@@ -273,18 +269,17 @@ class _CalificaScreenState extends State<CalificaScreen> {
     );
   }
 
-  Widget _info(String label, String value,
-      {Color valueColor = Colors.black}) {
+  Widget _info(String label, String value, {Color valueColor = Colors.black}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label, style: const TextStyle(color: Colors.grey)),
-          Text(value,
-              style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: valueColor)),
+          Text(
+            value,
+            style: TextStyle(fontWeight: FontWeight.bold, color: valueColor),
+          ),
         ],
       ),
     );

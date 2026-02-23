@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:prototipo_app_integracion_core/CuentasCheveresScreen.dart';
 import 'package:prototipo_app_integracion_core/FotosRecibidasScreen.dart';
+import 'package:prototipo_app_integracion_core/integration_test_keys.dart';
 
 const Color greenPrimary = Color(0xFF57B22E);
 const Color greenDark = Color(0xFF3E8E1E);
@@ -47,6 +48,7 @@ class BiometricScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
+                  key: keys.biometriaPage.continuarButton,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: greenPrimary,
                     shape: RoundedRectangleBorder(

@@ -1,68 +1,53 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patrol/patrol.dart';
 
 import 'package:prototipo_app_integracion_core/main.dart' as app;
+import 'package:prototipo_app_integracion_core/integration_test_keys.dart';
 
 void main() {
   patrolTest(
     'flujo basico: home -> biometria -> fotos -> califica -> simula credito',
     framePolicy: LiveTestWidgetsFlutterBindingFramePolicy.fullyLive,
     ($) async {
-      try {
-        app.main();
-        await $.pumpAndSettle();
+      app.main();
+      await $.pumpAndSettle();
 
-        // Home
-        await $(r'Credichevere').waitUntilVisible();
-        await $('Quiero mi crédito →').tap();
-        await $.pumpAndSettle();
+      // HOME -> tap "Quiero mi crédito"
+      final homeQuieroCredito = $(keys.homePage.quieroMiCreditoButton);
+      await homeQuieroCredito.waitUntilVisible();
+      await homeQuieroCredito.tap();
+      await $.pumpAndSettle();
 
-        // Biometría
-        await $('Iniciando biometría').waitUntilVisible();
-        await $('Continuar').tap();
-        await $.pumpAndSettle();
+      // BIOMETRIA -> tap "Continuar"
+      final biometriaContinuar = $(keys.biometriaPage.continuarButton);
+      await biometriaContinuar.waitUntilVisible();
+      await biometriaContinuar.tap();
+      await $.pumpAndSettle();
 
-        // Fotos
-        await $('¡Fotos recibidas!').waitUntilVisible();
-        await $('Solicitar evaluación →').tap();
+      // FOTOS (Éxito) -> tap "Solicitar evaluación"
+      final fotosSolicitarEvaluacion = $(
+        keys.exitoFotosPage.solicitarEvaluacionButton,
+      );
+      await fotosSolicitarEvaluacion.waitUntilVisible();
+      await fotosSolicitarEvaluacion.tap();
+      await $.pumpAndSettle();
 
-        try {
-          await $(
-            'Evaluando tu información...',
-          ).waitUntilVisible(timeout: const Duration(seconds: 2));
-        } catch (_) {}
+      // CALIFICA / SIMULA CREDITO -> enter amount
+      final montoField = $(keys.simulaCreditoPage.montoDeseadoButton);
+      await montoField.waitUntilVisible();
 
-        // Califica
-        await $('¡CALIFICAS!').waitUntilVisible();
-        await $('Tu esfuerzo hoy ha dado frutos.').waitUntilVisible();
+      final monto4digitos = (1000 + Random().nextInt(9000)).toString();
+      await montoField.tap();
+      await montoField.enterText(monto4digitos);
+      await $.pumpAndSettle();
 
-        final monto4digitos = (1000 + Random().nextInt(9000)).toString();
-        await $(TextField).first.tap();
-        await $(TextField).first.enterText(monto4digitos);
-        await $.pumpAndSettle();
-
-        await $('Simula tu crédito').tap();
-        await $.pump();
-
-        try {
-          await $(
-            'Evaluando tu información...',
-          ).waitUntilVisible(timeout: const Duration(seconds: 2));
-        } catch (_) {}
-
-        await $(
-          'Tasa de interés',
-        ).waitUntilVisible(timeout: const Duration(seconds: 10));
-        await $('Plazo').waitUntilVisible();
-        await $('Número de cuotas').waitUntilVisible();
-        await $('Quiero mi crédito →').waitUntilVisible();
-      } catch (e) {
-        // ✅ Evidencia si ocurre cualquier error
-
-        await $.platform.mobile.pressHome();
-      }
+      // CALIFICA / SIMULA CREDITO -> tap "Simular"
+      final simularBtn = $(keys.simulaCreditoPage.simularButton);
+      await simularBtn.waitUntilVisible();
+      await simularBtn.tap();
+      await $.pumpAndSettle();
     },
   );
 }

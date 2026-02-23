@@ -1,14 +1,11 @@
-
 import 'package:flutter/material.dart';
 import 'package:prototipo_app_integracion_core/CuentasCheveresScreen.dart';
-
+import 'package:prototipo_app_integracion_core/integration_test_keys.dart';
 
 const Color greenPrimary = Color(0xFF57B22E);
 const Color greenDark = Color(0xFF3E8E1E);
 const Color orangeAccent = Color(0xFFF7931E);
 const Color textDark = Color(0xFF1E2A32);
-
-
 
 class FotosRecibidasScreen extends StatelessWidget {
   const FotosRecibidasScreen({super.key});
@@ -47,6 +44,7 @@ class FotosRecibidasScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
+                  key: keys.exitoFotosPage.solicitarEvaluacionButton,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: greenPrimary,
                     shape: RoundedRectangleBorder(
